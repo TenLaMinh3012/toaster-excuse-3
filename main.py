@@ -1,19 +1,33 @@
-"""The toaster explains the burnt breakfast."""
+"""The toaster defends its volcanic breakfast."""
 
 import os
 
-TEXT = (
-    "You asked for golden. I heard volcanic. The bread entered as "
-    "breakfast and left as evidence, and frankly, it looks strangely confident."
-)
+# Golden was requested; volcanic arrived instead.
+CLAIM = "You asked for golden. I heard volcanic."
+EVIDENCE = "The bread entered as breakfast and left as evidence,"
+VERDICT = "and frankly, it looks strangely confident."
+LIMIT = 200
 
 
-def main() -> None:
-    assert 1 <= len(TEXT) <= 200, len(TEXT)
+def build_line() -> str:
+    beats = [CLAIM, EVIDENCE, VERDICT]
+    return " ".join(beats).strip()
+
+
+def check(line: str) -> None:
+    assert line, "line must not be empty"
+    assert len(line) <= LIMIT, len(line)
+    assert "\n" not in line
+
+
+def emit(line: str) -> None:
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as f:
-        f.write(TEXT)
+    target = os.path.join("/output", "entry.txt")
+    with open(target, "w", encoding="utf-8") as handle:
+        handle.write(line)
 
 
 if __name__ == "__main__":
-    main()
+    excuse = build_line()
+    check(excuse)
+    emit(excuse)
